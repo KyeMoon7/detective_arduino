@@ -30,9 +30,9 @@
 #A saved but0 i 0;
 #X text 560 334 TESTER LA RÉCEPTION DE MESSAGES OSC;
 #X text 563 353 Note : Dans Pd \, le / dans les adresses des messages OSC est retiré.;
-#X msg 339 220 close \, open 17 \, baud 115200 \, dtr 1;
 #X msg 427 657 disconnect \, connect 127.0.0.1 7001;
 #X obj 154 15 netreceive -u -b 7000;
+#X msg 339 220 close \, open 5 \, baud 115200 \, dtr 1;
 #X connect 0 0 2 0;
 #X connect 0 0 6 0;
 #X connect 0 0 16 0;
@@ -42,10 +42,10 @@
 #X connect 4 0 3 0;
 #X connect 5 0 0 0;
 #X connect 8 0 0 0;
-#X connect 14 0 28 0;
-#X connect 15 0 29 0;
+#X connect 14 0 30 0;
+#X connect 15 0 28 0;
 #X connect 25 0 3 0;
-#X connect 28 0 0 0;
-#X connect 29 0 3 0;
-#X connect 30 0 7 0;
-#X connect 30 0 8 0;
+#X connect 28 0 3 0;
+#X connect 29 0 7 0;
+#X connect 29 0 8 0;
+#X connect 30 0 0 0;

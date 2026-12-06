@@ -1,5 +1,8 @@
 #include <Arduino.h>
 
+#include <Wire.h>
+
+
 #include <Bounce2.h>
 Bounce2::Button bouton;
 
@@ -12,7 +15,6 @@ MicroOscSlip<128> monOsc(&Serial);
 #include <Chrono.h>
 Chrono chronoJoystick;
 
-
 // Réception des messages OSC
 void traiterMessageOsc(MicroOscMessage &message)
 {
@@ -24,7 +26,6 @@ void traiterMessageOsc(MicroOscMessage &message)
         digitalWrite(3, valeur); // Broche D3 provisoire
     }
 }
-
 
 void setup()
 {
@@ -42,7 +43,6 @@ void setup()
     Wire.begin();
     monEncodeur.begin();
 }
-
 
 void loop()
 {
@@ -75,11 +75,18 @@ void loop()
     {
         chronoJoystick.restart();
 
-        int valeurX = analogRead(1); // Broche A1 provisoire
-        int valeurY = analogRead(2); // Broche A2 provisoire
+        static uint8_t x_data, y_data, button_data;
+
+        Wire.requestFrom(0x52, 3); // Broche A1 provisoire
+
+        if (Wire.available()) {
+        x_data      = Wire.read();
+        y_data      = Wire.read();
+        button_data = Wire.read();
+        }
 
         // Déplacer la loupe
-        monOsc.sendInt("/joystick/x", valeurX);
-        monOsc.sendInt("/joystick/y", valeurY);
+        monOsc.sendInt("/joystick/x", x_data);
+        monOsc.sendInt("/joystick/y", y_data);
     }
 }
