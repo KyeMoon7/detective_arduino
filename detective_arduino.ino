@@ -12,6 +12,12 @@ MicroOscSlip<128> monOsc(&Serial);
 #include <Chrono.h>
 Chrono chronoJoystick;
 
+void selectPaHUB(uint8_t channel)
+{
+    Wire.beginTransmission(0x70);
+    Wire.write(1 << channel); // channel 0..5
+    Wire.endTransmission();
+}
 // Réception des messages OSC
 void traiterMessageOsc(MicroOscMessage &message)
 {
@@ -42,6 +48,8 @@ void setup()
 
 void loop()
 {
+
+    delay(100);
     // Réception des messages OSC
     monOsc.onOscMessageReceived(traiterMessageOsc);
 
@@ -67,13 +75,21 @@ void loop()
     {
         chronoJoystick.restart();
 
-        // Wire.beginTransmission(0x52); // Ceci est pour envoyer des données
-        Wire.requestFrom(0x52, 3); // Ceci est pour recevoir
-        if (Wire.available())
+        selectPaHUB(5); // your PaHUB port
+        if (Wire.requestFrom(0x52, 3) == 3)
         {
-            monOsc.sendInt("/joy/x", Wire.read());
-            monOsc.sendInt("/joy/y", Wire.read());
+            int x = Wire.read();
+            int y = Wire.read();
+            int b = Wire.read();
+
+            Serial.print("X : ");
+            Serial.print(x);
+            Serial.print(" Y : ");
+            Serial.println(y);
+
+            monOsc.sendInt("/joy/x", x);
+            monOsc.sendInt("/joy/y", y);
+            monOsc.sendInt("/joy/b", b);
         }
-        Wire.endTransmission();
     }
 }
