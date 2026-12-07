@@ -16,7 +16,7 @@
 #X obj 339 186 loadbang;
 #X obj 427 627 loadbang;
 #X obj 212 337 pdchoco/console_log;
-#A saved 0;
+#A saved 1;
 #X obj 217 520 pdchoco/console_log;
 #A saved 0;
 #X text 162 396 ERECEVOIR DU MICROCONTRÔLEUR;
@@ -27,7 +27,7 @@
 #X text 255 724 ENVOYER AU LOGICIEL PAR UDP (EX. UNITY OU TOUCHDESIGNER);
 #X text 213 277 LIEN AVEC LE MICROCONTRÔLEUR;
 #X obj 566 391 pdchoco/osc_formatter;
-#A saved /valider i 1;
+#A saved /joy/x i 128;
 #X text 560 334 TESTER LA RÉCEPTION DE MESSAGES OSC;
 #X text 563 353 Note : Dans Pd \, le / dans les adresses des messages OSC est retiré.;
 #X msg 427 657 disconnect \, connect 127.0.0.1 7001;
