@@ -63,22 +63,18 @@ void loop()
         monOsc.sendInt("/enc/rot", changementEncodeur);
     }
 
-    /*
-    // Lecture du joystick toutes les 22 millisecondes
     if (chronoJoystick.hasPassed(22))
     {
         chronoJoystick.restart();
 
-        Wire.beginTransmission(0x52);
-        Wire.requestFrom(0x52, 3);
+        // Wire.beginTransmission(0x52); // Ceci est pour envoyer des données
+        Wire.requestFrom(0x52, 3); // Ceci est pour recevoir
         if (Wire.available())
         {
-            monOsc.sendInt("/joystick", Wire.read());
-            monOsc.sendInt("/joystick", Wire.read());
-            monOsc.sendInt("/joystick", Wire.read());
+            monOsc.sendInt("/joy/x", Wire.read());
+            monOsc.sendInt("/joy/y", Wire.read());
+            monOsc.sendInt("/joy/but", Wire.read());
         }
         Wire.endTransmission();
-
     }
-    */
 }
