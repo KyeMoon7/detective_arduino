@@ -1,7 +1,5 @@
 #include <Arduino.h>
 
-#include <Wire.h>
-#include <M5Stack.h>
 #include <Bounce2.h>
 Bounce2::Button bouton;
 
@@ -28,8 +26,6 @@ void traiterMessageOsc(MicroOscMessage &message)
 
 void setup()
 {
-    Serial.begin(115200);
-
     // Initialisation du bouton
     bouton.attach(2, INPUT_PULLUP); // Broche D2 provisoire
     bouton.setPressedState(LOW);
@@ -41,7 +37,7 @@ void setup()
     // Branchement Grove I2C à confirmer
     Wire.begin();
     monEncodeur.begin();
-    Wire.begin(0x52);
+    Serial.begin(115200);
 }
 
 void loop()
@@ -58,18 +54,16 @@ void loop()
         monOsc.sendInt("/valider", 1);
     }
 
-    // Mise à jour des valeurs de l'encodeur
     monEncodeur.update();
-
     // Lecture du changement de rotation
     int changementEncodeur = monEncodeur.getEncoderChange();
-
     // Contrôler le zoom
     if (changementEncodeur != 0)
     {
         monOsc.sendInt("/enc/rot", changementEncodeur);
     }
 
+    /*
     // Lecture du joystick toutes les 22 millisecondes
     if (chronoJoystick.hasPassed(22))
     {
@@ -84,5 +78,7 @@ void loop()
             monOsc.sendInt("/joystick", Wire.read());
         }
         Wire.endTransmission();
+
     }
+    */
 }
