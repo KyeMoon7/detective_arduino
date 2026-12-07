@@ -73,7 +73,6 @@ void loop()
         {
             monOsc.sendInt("/joy/x", Wire.read());
             monOsc.sendInt("/joy/y", Wire.read());
-            monOsc.sendInt("/joy/but", Wire.read());
         }
         Wire.endTransmission();
     }
