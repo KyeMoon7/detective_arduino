@@ -1,8 +1,7 @@
 #include <Arduino.h>
 
 #include <Wire.h>
-
-
+#include <M5Stack.h>
 #include <Bounce2.h>
 Bounce2::Button bouton;
 
@@ -42,6 +41,7 @@ void setup()
     // Branchement Grove I2C à confirmer
     Wire.begin();
     monEncodeur.begin();
+    Wire.begin(0x52);
 }
 
 void loop()
@@ -75,18 +75,14 @@ void loop()
     {
         chronoJoystick.restart();
 
-        static uint8_t x_data, y_data, button_data;
-
-        Wire.requestFrom(0x52, 3); // Broche A1 provisoire
-
-        if (Wire.available()) {
-        x_data      = Wire.read();
-        y_data      = Wire.read();
-        button_data = Wire.read();
+        Wire.beginTransmission(0x52);
+        Wire.requestFrom(0x52, 3);
+        if (Wire.available())
+        {
+            monOsc.sendInt("/joystick", Wire.read());
+            monOsc.sendInt("/joystick", Wire.read());
+            monOsc.sendInt("/joystick", Wire.read());
         }
-
-        // Déplacer la loupe
-        monOsc.sendInt("/joystick/x", x_data);
-        monOsc.sendInt("/joystick/y", y_data);
+        Wire.endTransmission();
     }
 }
