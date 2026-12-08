@@ -1,4 +1,4 @@
-#N canvas 622 48 1018 802 12;
+#N canvas -1868 34 1018 802 12;
 #X obj 154 279 comport;
 #X msg 214 219 devices;
 #X obj 158 469 pdchoco/slip_parse;
@@ -32,7 +32,7 @@
 #X text 563 353 Note : Dans Pd \, le / dans les adresses des messages OSC est retiré.;
 #X msg 427 657 disconnect \, connect 127.0.0.1 7001;
 #X obj 154 15 netreceive -u -b 7000;
-#X msg 339 220 close \, open 5 \, baud 115200 \, dtr 1;
+#X msg 339 220 close \, open 4 \, baud 115200 \, dtr 1;
 #X connect 0 0 2 0;
 #X connect 0 0 6 0;
 #X connect 0 0 16 0;

@@ -18,6 +18,7 @@ void selectPaHUB(uint8_t channel)
     Wire.write(1 << channel); // channel 0..5
     Wire.endTransmission();
 }
+
 // Réception des messages OSC
 void traiterMessageOsc(MicroOscMessage &message)
 {
@@ -34,7 +35,7 @@ void setup()
 {
     // Initialisation du bouton
     bouton.attach(2, INPUT_PULLUP); // Broche D2 provisoire
-    bouton.setPressedState(LOW);
+    bouton.setPressedState(LOW); 
 
     // Initialisation de la DEL
     pinMode(3, OUTPUT); // Broche D3 provisoire
