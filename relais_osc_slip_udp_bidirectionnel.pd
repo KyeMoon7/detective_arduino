@@ -1,4 +1,4 @@
-#N canvas -1868 34 1018 802 12;
+#N canvas 453 74 1018 802 12;
 #X obj 154 279 comport;
 #X msg 214 219 devices;
 #X obj 158 469 pdchoco/slip_parse;
@@ -27,7 +27,7 @@
 #X text 255 724 ENVOYER AU LOGICIEL PAR UDP (EX. UNITY OU TOUCHDESIGNER);
 #X text 213 277 LIEN AVEC LE MICROCONTRÔLEUR;
 #X obj 566 391 pdchoco/osc_formatter;
-#A saved /joy/x i 128;
+#A saved /valider i 1;
 #X text 560 334 TESTER LA RÉCEPTION DE MESSAGES OSC;
 #X text 563 353 Note : Dans Pd \, le / dans les adresses des messages OSC est retiré.;
 #X msg 427 657 disconnect \, connect 127.0.0.1 7001;
